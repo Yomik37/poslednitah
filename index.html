@@ -48,7 +48,7 @@ input,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-ra
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .log{list-style:none;margin:0;padding:0}.log li{border-top:1px solid var(--line)}
 .log button{width:100%;border:0;border-radius:0;padding:10px 0;display:flex;gap:14px;text-align:left}
-.log b{font-variant-numeric:tabular-nums}.log span{flex:1}
+.log span,.hb span{overflow-wrap:anywhere}.log b{font-variant-numeric:tabular-nums}.log span{flex:1}
 </style>
 <section class="band ember"><div class="in">
 <h1>Poslední tah</h1>
@@ -60,6 +60,7 @@ input,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-ra
 <section class="band" id="tag" hidden><div class="in">
 <h2 id="tagTitle">K čemu byla?</h2>
 <div class="row" id="why"></div>
+<label for="own" style="display:block;margin-top:14px">Vlastní důvod nebo poznámka</label><input id="own" maxlength="100" autocomplete="off" enterkeyhint="done" placeholder="Třeba: hádka, hospoda, čekání">
 <h3 style="margin:18px 0 8px">Fakt jsi ji chtěl?</h3>
 <div class="row" id="want"></div>
 <div class="row" style="margin-top:18px"><button class="solid" id="tagDone">Hotovo</button><span class="soft">Klidně to přeskoč, čas už je uložený.</span></div>
@@ -145,8 +146,11 @@ const okT=t=>Number.isFinite(t)&&t>1e12&&t<=Date.now()+6e4;
 function clean(o){
   o=o&&typeof o==='object'?o:{};const A=x=>Array.isArray(x)?x.filter(e=>e&&okT(e.t)&&typeof e.id==='string'):[];
   const wake={};for(const[k,v]of Object.entries(o.wake||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&/^\d\d:\d\d$/.test(v))wake[k]=v;
-  return{cigs:A(o.cigs).map(e=>({id:e.id,t:e.t,why:WHY[e.why]?e.why:'',want:WANT[e.want]?e.want:''})),wins:A(o.wins).map(e=>({id:e.id,t:e.t,stress:!!e.stress,note:String(e.note||'').slice(0,300)})),wake};
+  return{cigs:A(o.cigs).map(e=>({id:e.id,t:e.t,why:WHY[e.why]?e.why:'',want:WANT[e.want]?e.want:'',own:String(e.own||'').slice(0,100)})),wins:A(o.wins).map(e=>({id:e.id,t:e.t,stress:!!e.stress,note:String(e.note||'').slice(0,300)})),wake};
 }
+const own=c=>(c.own||'').trim().replace(/\s+/g,' ');
+// Vybraný důvod má přednost, jinak platí vlastní text (bez ohledu na velikost písmen).
+const groups=L=>{const m=new Map();for(const c of L){const o=own(c),n=WHY[c.why]||o;if(!n)continue;const k=n.toLocaleLowerCase('cs');if(!m.has(k))m.set(k,{n,L:[]});m.get(k).L.push(c)}return[...m.values()]};
 let S=clean(),cur=null,editing=null,undoFn=null,toastT,view='dnes';
 function load(){try{S=clean(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=clean()}}
 function store(){S.cigs.sort((a,b)=>a.t-b.t);try{localStorage.setItem(KEY,JSON.stringify(S));$('warn').hidden=true}catch(e){$('warn').hidden=false}draw()}
@@ -158,11 +162,12 @@ function drawToday(){
   $('count').textContent=n;$('countText').textContent=pl(n,'cigareta dnes','cigarety dnes','cigaret dnes');
   $('since').textContent=last?'Poslední před '+dur(Math.max(0,Date.now()-last.t)/6e4):'Až si zapálíš, ťukni.';
   $('strip').innerHTML=L.map(c=>{const d=new Date(c.t);return`<i style="left:${(d.getHours()*60+d.getMinutes())/14.4}%"></i>`}).join('');
-  $('log').innerHTML=L.length?L.slice().reverse().map(c=>`<li><button data-id="${esc(c.id)}"><b>${hm(c.t)}</b><span>${[WHY[c.why],WANT[c.want]].filter(Boolean).join(', ')||'bez popisu'}</span>Upravit</button></li>`).join(''):'<li style="padding:10px 0">Zatím nic.</li>';
+  $('log').innerHTML=L.length?L.slice().reverse().map(c=>`<li><button data-id="${esc(c.id)}"><b>${hm(c.t)}</b><span>${esc([WHY[c.why],own(c),WANT[c.want]].filter(Boolean).join(', '))||'bez popisu'}</span>Upravit</button></li>`).join(''):'<li style="padding:10px 0">Zatím nic.</li>';
   const w=S.wins.filter(x=>dk(x.t)===k).length;
   $('wins').textContent=w?`Dneska jsi odolal ${w}krát, celkem ${S.wins.length}krát.`:S.wins.length?`Celkem jsi odolal ${S.wins.length}krát.`:'Než si zapálíš, zkus se nejdřív prodýchat.';
   if(document.activeElement!==$('wake'))$('wake').value=S.wake[k]||'';
   const c=S.cigs.find(x=>x.id===cur);$('tag').hidden=!c;
+  if(c&&document.activeElement!==$('own'))$('own').value=c.own||'';
   if(c){$('tagTitle').textContent=`K čemu byla ta v ${hm(c.t)}?`;for(const[id,M,f]of[['why',WHY,'why'],['want',WANT,'want']])for(const b of $(id).children)b.setAttribute('aria-pressed',c[f]===b.dataset.k)}
 }
 function drawStats(){
@@ -175,13 +180,13 @@ function drawStats(){
   const H=Array(24).fill(0);for(const c of S.cigs)H[new Date(c.t).getHours()]++;
   const hm2=Math.max(...H),top=H.indexOf(hm2);
   $('hrs').innerHTML=hm2?`<p style="margin-bottom:14px">Nejvíc mezi ${top}. a ${top+1}. hodinou.</p><div class="cols" aria-hidden="true">${H.map(h=>`<div style="height:${h/hm2*100}%"></div>`).join('')}</div><div class="hours" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`:'<p>Zatím není co ukázat.</p>';
-  const R=Object.keys(WHY).map(k=>[k,S.cigs.filter(c=>c.why===k).length]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
-  $('reasons').innerHTML=R.length?R.map(r=>`<div class="hb"><span>${WHY[r[0]]}</span><div><i style="width:${r[1]/R[0][1]*100}%"></i></div><b>${r[1]}</b></div>`).join(''):'<p>Zatím není co ukázat. U cigarety stačí ťuknout, k čemu byla.</p>';
+  const G=groups(S.cigs),R=G.map(g=>[g.n,g.L.length]).sort((a,b)=>b[1]-a[1]);
+  $('reasons').innerHTML=R.length?R.map(r=>`<div class="hb"><span>${esc(r[0])}</span><div><i style="width:${r[1]/R[0][1]*100}%"></i></div><b>${r[1]}</b></div>`).join(''):'<p>Zatím není co ukázat. U cigarety stačí ťuknout, k čemu byla.</p>';
   const nd=Object.keys(by).filter(k=>k!==today).length;
   if(nd<7)$('tip').textContent=`Ještě ${7-nd} ${pl(7-nd,'celý den','celé dny','celých dní')} zapisování. Zatím kuř normálně a jen ťukej, ať jsou čísla pravdivá.`;
   else{
-    const Z=Object.keys(WHY).map(k=>{const a=S.cigs.filter(c=>c.why===k&&c.want);return[k,a.filter(c=>c.want==='zvyk').length,a.length]}).filter(z=>z[1]).sort((a,b)=>b[1]-a[1]);
-    $('tip').textContent=Z.length?`Nejvíc cigaret ze zvyku: ${WHY[Z[0][0]].toLowerCase()} (${Z[0][1]} z ${Z[0][2]} označených). Tady začni ubírat.`:'Zatím nevím, které jsou ze zvyku. U cigarety ťukni na „Fakt chtěl“, nebo „Ze zvyku“.';
+    const Z=G.map(g=>{const a=g.L.filter(c=>c.want);return[g.n,a.filter(c=>c.want==='zvyk').length,a.length]}).filter(z=>z[1]).sort((a,b)=>b[1]-a[1]);
+    $('tip').textContent=Z.length?`Nejvíc cigaret ze zvyku: ${Z[0][0].toLocaleLowerCase('cs')} (${Z[0][1]} z ${Z[0][2]} označených). Tady začni ubírat.`:'Zatím nevím, které jsou ze zvyku. U cigarety ťukni na „Fakt chtěl“, nebo „Ze zvyku“.';
   }
   const W=[];for(const[k,v]of Object.entries(S.wake))if(by[k]){const[y,m,d]=k.split('-'),[h,i]=v.split(':'),w=new Date(y,m-1,d,h,i).getTime(),f=by[k].find(c=>c.t>=w);if(f)W.push((f.t-w)/6e4)}
   $('morning').textContent=W.length?`První cigareta přijde v průměru ${dur(W.reduce((a,b)=>a+b)/W.length)} po probuzení.`:'Zapiš na stránce Dnes, kdy jsi vstal, a uvidíš, jak rychle přijde první.';
@@ -194,12 +199,14 @@ function draw(){drawToday();drawStats()}
 function show(v){view=v;for(const x of['dnes','prehled','zaloha'])$('v-'+x).hidden=x!==v;for(const b of document.querySelectorAll('nav button'))b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');scrollTo(0,0)}
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.dataset.v);
 
-function smoke(t=Date.now()){load();const c={id:uid(),t,why:'',want:''};S.cigs.push(c);cur=c.id;store();toast('Zapsáno v '+hm(t)+'.',()=>{S.cigs=S.cigs.filter(x=>x.id!==c.id);cur=null;store()});return c}
+function smoke(t=Date.now()){load();const c={id:uid(),t,why:'',want:'',own:''};S.cigs.push(c);cur=c.id;store();toast('Zapsáno v '+hm(t)+'.',()=>{S.cigs=S.cigs.filter(x=>x.id!==c.id);cur=null;store()});return c}
 $('smoke').onclick=()=>{smoke();$('tag').scrollIntoView({block:'nearest'})};
 for(const[id,M]of[['why',WHY],['want',WANT]]){
   $(id).innerHTML=Object.entries(M).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="false">${v}</button>`).join('');
   $(id).onclick=e=>{const k=e.target.dataset.k,c=S.cigs.find(x=>x.id===cur);if(k&&c){c[id]=c[id]===k?'':k;store()}};
 }
+$('own').oninput=e=>{const c=S.cigs.find(x=>x.id===cur);if(c){c.own=e.target.value;store()}};
+$('own').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('tagDone').onclick=()=>{cur=null;draw()};
 $('wake').onchange=e=>{const k=dk(Date.now());if(e.target.value)S.wake[k]=e.target.value;else delete S.wake[k];store()};
 
@@ -207,9 +214,9 @@ const loc=t=>dk(t)+'T'+p2(new Date(t).getHours())+':'+p2(new Date(t).getMinutes(
 function openEdit(c){editing=c;$('editTitle').textContent=c?'Upravit záznam':'Dopsat zapomenutou';$('when').value=loc(c?c.t:Date.now());$('del').hidden=$('editTag').hidden=!c;$('editErr').textContent='';$('edit').showModal()}
 $('add').onclick=()=>openEdit(null);
 $('log').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openEdit(S.cigs.find(c=>c.id===b.dataset.id))};
-$('save').onclick=()=>{const v=$('when').value,t=new Date(v).getTime();if(!okT(t)){$('editErr').textContent='Zadej čas, který už byl.';return}if(editing){if(v!==loc(editing.t))editing.t=t;store()}else smoke(t);$('edit').close()};
+$('save').onclick=()=>{const v=$('when').value,t=new Date(v).getTime();if(!okT(t)){$('editErr').textContent='Zadej čas, který už byl.';return}if(editing){editing=S.cigs.find(x=>x.id===editing.id)||editing;if(v!==loc(editing.t))editing.t=t;store()}else smoke(t);$('edit').close()};
 $('editTag').onclick=()=>{cur=editing.id;$('edit').close();draw();$('tag').scrollIntoView({block:'center'})};
-$('del').onclick=()=>{const c=editing;S.cigs=S.cigs.filter(x=>x!==c);if(cur===c.id)cur=null;$('edit').close();store();toast('Smazáno.',()=>{S.cigs.push(c);store()})};
+$('del').onclick=()=>{const c=editing;S.cigs=S.cigs.filter(x=>x.id!==c.id);if(cur===c.id)cur=null;$('edit').close();store();toast('Smazáno.',()=>{S.cigs.push(c);store()})};
 $('cancel').onclick=()=>$('edit').close();
 
 let timer,stress=false;
