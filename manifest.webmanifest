@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Poslední tah",
+  "short_name": "Poslední tah",
+  "description": "Počítadlo cigaret, které ti ukáže, kde můžeš ubrat.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#c93413",
+  "theme_color": "#c93413",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
