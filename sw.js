@@ -1,6 +1,6 @@
 // Apka funguje i bez internetu. Na stejné doméně běží další hry,
 // proto se mažou jen staré mezipaměti s předponou téhle apky.
-const PREFIX = 'poslednitah-', CACHE = PREFIX + '1';
+const PREFIX = 'poslednitah-', CACHE = PREFIX + '2';
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'fonts/latin.woff2', 'fonts/latin-ext.woff2'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())));

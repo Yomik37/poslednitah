@@ -3,29 +3,34 @@
 <head>
 <meta charset="utf-8">
 <title>Poslední tah</title>
-<meta name="claude:search" content="Počítadlo vykouřených cigaret v češtině. Velkým tlačítkem se zapíše cigareta i s důvodem, přehled ukáže počty za den, hodiny a zvyky. Tlačítko Mám chuť provede dýcháním s nafukovacím kruhem. Červená a světle modrá plocha, jednoduché ovládání na telefonu. Kuřácký deník, smoking tracker, quit smoking app.">
+<meta name="claude:search" content="Počítadlo vykouřených cigaret v češtině. Ťuknutím na žhavý konec cigarety se zapíše čas i důvod, denní osa z cigaretek ukáže, kolik jich bylo v které hodině, přehled ukáže dny a zvyky. Tlačítko Mám chuť provede dýcháním se sluncem na ranní obloze. Tmavý vzhled se žárem. Kuřácký deník, smoking tracker, quit smoking app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Počítadlo cigaret, které ti ukáže, kde můžeš ubrat. Zdarma, bez reklam a bez registrace.">
-<meta name="theme-color" content="#c93413">
+<meta name="theme-color" content="#1b1513">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 @font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(fonts/latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
 @font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(fonts/latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15100f);--ink:light-dark(#1d1210,#f8ece8);--soft:light-dark(#6b5650,#c0aaa3);--line:light-dark(#e6dad6,#3b2c28);--ember:light-dark(#c93413,#8a2410);--air:light-dark(#c4e6f6,#123a4d);--airink:light-dark(#06303f,#dff3fc);--bar:light-dark(#c93413,#f0694a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#1b1513;--card:#33251f;--chip:#43332c;--ink:#f8ede5;--soft:#d8c8be;--line:#46362f;--hot:#ffb27a;--ember:#ff8a35;--coal:#2b0c02;--sea:#06303f}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-.band{padding:24px max(5vw,16px)}.in{max-width:720px;margin:auto}
-h1,h2,h3,p{margin:0}h1{font-size:20px}h2{font-size:28px;line-height:1.1;margin-bottom:12px}h3{font-size:18px}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.band{padding:16px max(5vw,16px)}.in{max-width:520px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:18px}h2{font-size:24px;line-height:1.15;margin-bottom:12px}h3{font-size:18px}
 button,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;border:2px solid currentColor;background:none;border-radius:12px;padding:8px 16px;cursor:pointer}
-input,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 10px}
+button{min-height:48px;border:0;background:var(--chip);border-radius:16px;padding:8px 16px;cursor:pointer;font-weight:600}
+input,textarea{width:100%;min-height:48px;border:1px solid #8d776b;border-radius:14px;background:#15100e;color:var(--ink);padding:8px 14px}
+::placeholder{color:#b3a096;opacity:1}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.soft{color:var(--soft)}
-.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft)}
+.solid{background:var(--ember);color:var(--coal);font-weight:700}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--card);border-radius:20px;padding:18px}
+@keyframes zar{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes kour{from{opacity:.55;transform:scale(.5)}to{opacity:0;transform:translateY(-190px) scale(2.2)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -34,57 +39,77 @@ input,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-ra
 
 <main id="v-dnes">
 <style>
-.ember{background:var(--ember);color:#fff;text-align:center}
-.ember :focus-visible{outline-color:#fff}
-#count{font-size:clamp(84px,24vw,132px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-#smoke{display:block;width:min(64vw,250px);aspect-ratio:1;margin:18px auto;border:0;border-radius:50%;background:#fff;color:#a8290d;font-size:27px;font-weight:700;line-height:1.1;box-shadow:0 0 0 12px #ffffff38}
+#top{background:radial-gradient(circle 400px at 50% 230px,#7a2a10 0%,#43190d 36%,#1b151300 72%);text-align:center;padding-top:18px;padding-bottom:0}
+.num{display:flex;justify-content:center;align-items:baseline;gap:10px;margin-top:2px}
+#count{font-size:76px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}#countText{font-size:19px}
+#smoke{position:relative;display:block;width:min(62vw,240px);aspect-ratio:1;margin:12px auto 12px;padding:0;border-radius:50%;background:none;color:var(--coal);font-size:29px;font-weight:700;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#smoke>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#smoke>b{position:relative}
 #smoke:active{transform:scale(.96)}
-#strip{position:relative;height:30px;border-bottom:2px solid #fff;margin-top:26px}
-#strip i{position:absolute;bottom:0;width:4px;height:24px;margin-left:-2px;background:#fff;border-radius:2px 2px 0 0}
-.hours{display:flex;justify-content:space-between;font-size:14px}
-.air{background:var(--air);color:var(--airink)}
-#tag{scroll-margin-bottom:150px}
-#crave{width:100%;min-height:68px;font-size:23px;font-weight:700;background:var(--airink);color:var(--air);border:0}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.zar{opacity:.55;animation:zar 3.6s ease-in-out infinite}
+#smoke i{position:absolute;left:30%;top:10%;width:26%;aspect-ratio:1;border-radius:50%;background:#d9cfc8;filter:blur(13px);opacity:0;pointer-events:none}#smoke i+i{left:48%;top:16%;width:20%}
+#smoke.puff i{animation:kour 1.8s ease-out}#smoke.puff i+i{animation-duration:2.3s}
+#strip{display:grid;height:96px;border-bottom:2px solid #a8968b;margin-top:12px}
+#strip button{grid-row:1;height:94px;min-height:0;padding:0;border-radius:6px 6px 0 0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:14px;line-height:18px;font-weight:700;-webkit-tap-highlight-color:transparent}
+#strip button[aria-pressed=true]{background:#6b3320}
+#strip i{width:min(11px,80%);border-top:4px solid #ff7a2b;border-radius:4px 4px 0 0;background:linear-gradient(to top,#d98a45 13px,#f6eee4 13px calc(100% - 3px),#7b6e67 0)}
+.hours{position:relative;height:24px;font-size:14px;color:var(--soft)}.hours span{position:absolute;top:2px;transform:translateX(-50%)}.hours span:first-child{transform:none}.hours span:last-child{transform:translateX(-100%)}
+#hour{display:flex;align-items:center;background:var(--card);border-radius:16px;padding:10px 2px;min-height:88px;margin-top:6px}
+#hour button{background:none;width:44px;padding:0;flex:none;display:grid;place-items:center}#hour div{flex:1}
+#hour b{display:block;font-size:18px}#hour span{display:block;font-size:14px;line-height:1.4}#hour .t{display:flex;flex-wrap:wrap;justify-content:center;gap:0 7px;font-variant-numeric:tabular-nums;color:var(--soft)}#hour .w{color:var(--hot);overflow-wrap:anywhere}
+#crave{position:relative;overflow:hidden;display:block;width:100%;min-height:78px;padding:10px 120px 10px 20px;border-radius:22px;background:linear-gradient(100deg,#9fdcf7,#d3f0fb 55%,#ffe9b8);color:var(--sea);text-align:left;line-height:1.25;font-size:15px;box-shadow:0 0 26px #9fdcf755}
+#crave b{display:block;font-size:22px}#crave svg{position:absolute;right:0;bottom:0;width:150px;height:78px}
+#crave:active{transform:scale(.98)}
 .log{list-style:none;margin:0;padding:0}.log li{border-top:1px solid var(--line)}
-.log button{width:100%;border:0;border-radius:0;padding:10px 0;display:flex;gap:14px;text-align:left}
-.log span,.hb span{overflow-wrap:anywhere}.log b{font-variant-numeric:tabular-nums}.log span{flex:1}
+.log button{width:100%;background:none;border-radius:0;padding:10px 0;display:flex;gap:14px;text-align:left;font-weight:500}
+.log span,.hb span{overflow-wrap:anywhere}.log b{font-variant-numeric:tabular-nums}.log span{flex:1}.log button::after{content:"Upravit";color:var(--hot)}
 </style>
-<section class="band ember"><div class="in">
+<section class="band" id="top"><div class="in">
 <h1>Poslední tah</h1>
-<div id="count">0</div><p id="countText"></p>
-<button id="smoke">Zapálil jsem&nbsp;si</button>
+<div class="num"><span id="count">0</span><span id="countText"></span></div>
+<button id="smoke"><svg viewBox="0 0 236 236" aria-hidden="true">
+<defs>
+<radialGradient id="jadro"><stop offset="0" stop-color="#ffd489"/><stop offset=".45" stop-color="#ffa03c"/><stop offset=".78" stop-color="#ec5413"/><stop offset="1" stop-color="#8f2207"/></radialGradient>
+<radialGradient id="zare"><stop offset=".55" stop-color="#ff6a1c" stop-opacity=".75"/><stop offset="1" stop-color="#ff6a1c" stop-opacity="0"/></radialGradient>
+<filter id="popel" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="17"/></filter>
+<filter id="zrno" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .05  0 0 0 0 .01  0 0 0 3.2 -1.5"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="mlha" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<circle class="zar" cx="118" cy="118" r="150" fill="url(#zare)"/>
+<circle cx="118" cy="118" r="114" fill="#f3e9dc"/><circle cx="118" cy="118" r="110" fill="none" stroke="#d5c5b2" stroke-width="2"/>
+<g filter="url(#popel)"><circle cx="120" cy="120" r="106" fill="#2c211d"/><circle cx="120" cy="120" r="100" fill="#8d817a"/><circle cx="120" cy="120" r="94" fill="#4b3a34"/><circle cx="120" cy="120" r="88" fill="url(#jadro)"/></g>
+<path d="M118 32a86 86 0 1 0 .1 0ZM118 76a46 42 0 1 1-.1 0Z" fill-rule="evenodd" filter="url(#zrno)" opacity=".7"/>
+<circle class="zar" cx="118" cy="118" r="78" fill="url(#zare)"/>
+<ellipse cx="118" cy="118" rx="72" ry="34" fill="#ffc067" opacity=".8" filter="url(#mlha)"/>
+</svg><b>Zapáleno</b><i></i><i></i></button>
 <p id="since"></p>
-<div id="strip" aria-hidden="true"></div><div class="hours" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+<div id="strip"></div><div class="hours" id="labs" aria-hidden="true"></div>
+<div id="hour"><button id="prevH" aria-label="Předchozí hodina"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="hourText" aria-live="polite"></div><button id="nextH" aria-label="Další hodina"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div></section>
-<section class="band" id="tag" hidden><div class="in">
-<h2 id="tagTitle">K čemu byla?</h2>
-<div class="row" id="why"></div>
-<label for="own" style="display:block;margin-top:14px">Vlastní důvod nebo poznámka</label><input id="own" maxlength="100" autocomplete="off" enterkeyhint="done" placeholder="Třeba: hádka, hospoda, čekání">
-<h3 style="margin:18px 0 8px">Fakt jsi ji chtěl?</h3>
-<div class="row" id="want"></div>
-<div class="row" style="margin-top:18px"><button class="solid" id="tagDone">Hotovo</button><span class="soft">Klidně to přeskoč, čas už je uložený.</span></div>
-</div></section>
-<section class="band" id="installBox" hidden><div class="in row"><button class="solid" id="install">Nainstalovat do telefonu</button><span class="soft">Bude na ploše a pojede i bez internetu.</span></div></section>
-<section class="band air"><div class="in"><button id="crave">Mám chuť</button><p id="wins" style="margin-top:12px"></p></div></section>
+<section class="band"><div class="in"><button id="crave"><svg viewBox="200 0 150 78" aria-hidden="true"><circle class="zar" cx="292" cy="40" r="36" fill="#fff1bd"/><circle cx="292" cy="40" r="21" fill="#ffc53d"/><path d="M222 78c0-13 11-20 22-17 5-13 25-14 31-1 12-5 24 3 25 18ZM292 78c2-10 11-14 19-10 6-9 20-8 24 1 8-2 15 2 15 9Z" fill="#fff"/></svg><b>Mám chuť</b>Nejdřív minuta vzduchu</button><p id="wins" class="soft" style="margin-top:10px" hidden></p></div></section>
+<section class="band" id="installBox" hidden><div class="in row"><button id="install">Nainstalovat do telefonu</button><span class="soft">Bude na ploše a pojede i bez internetu.</span></div></section>
 <section class="band"><div class="in">
 <h2>Dnešní záznamy</h2><ul class="log" id="log"></ul>
 <button id="add" style="margin-top:14px">Dopsat zapomenutou</button>
-<div style="margin-top:26px;max-width:260px"><label for="wake">Kdy jsi dneska vstal?</label><input type="time" id="wake"></div>
+<div style="margin-top:26px;max-width:260px"><label for="wake">Kdy byl dneska budíček?</label><input type="time" id="wake" style="margin-top:6px"></div>
 </div></section>
 </main>
 
 <main id="v-prehled" hidden>
 <style>
+#v-prehled,#v-zaloha{padding-top:12px}
+#v-prehled .in,#v-zaloha .in{background:var(--card);border-radius:20px;padding:18px}#v-prehled .band,#v-zaloha .band{padding-block:6px}
+#v-prehled .hot,#v-zaloha .hot{background:radial-gradient(circle at 50% 0,#9c3510,#5a1f0d)}
+#v-prehled .sky,#v-zaloha .sky{background:linear-gradient(100deg,#9fdcf7,#d3f0fb 55%,#ffe9b8);color:var(--sea)}
+.sky button{background:var(--sea);color:#fff}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.figs b{display:block;font-size:clamp(34px,10vw,54px);line-height:1.05;font-variant-numeric:tabular-nums}
-.cols{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:2px solid var(--ink)}
-.cols div{flex:1;background:var(--bar);border-radius:3px 3px 0 0;position:relative}
-.cols.d{gap:10px;margin-top:24px}.cols.d span{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:15px}
-.labs{display:flex;gap:10px;font-size:14px}.labs span{flex:1;text-align:center}
-.hb{display:grid;grid-template-columns:110px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:8px 0}.hb i{display:block;height:20px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}.hb b{text-align:right}
+.cols{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:2px solid #a8968b}
+.cols div{flex:1;background:linear-gradient(to top,#d98a45 13px,#f6eee4 13px);border-top:5px solid #ff7a2b;border-radius:4px 4px 0 0;position:relative}.cols .z{border:0}
+.cols.d{gap:14px;margin-top:24px}.cols.d span{position:absolute;bottom:calc(100% + 5px);left:0;right:0;text-align:center;font-size:15px}
+.labs{display:flex;gap:14px;font-size:14px}.labs span{flex:1;text-align:center}
+.hb{display:grid;grid-template-columns:100px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:10px 0}.hb i{display:block;height:15px;background:linear-gradient(to right,#d98a45 20px,#f6eee4 20px);border-right:5px solid #ff7a2b;border-radius:2px 5px 5px 2px;min-width:12px}.hb b{text-align:right}
 </style>
-<section class="band ember" style="text-align:left"><div class="in"><h2>Přehled</h2><div class="figs" id="figs"></div></div></section>
-<section class="band air"><div class="in"><h2>Kde můžeš ubrat</h2><p id="tip"></p></div></section>
+<section class="band"><div class="in hot"><h2>Přehled</h2><div class="figs" id="figs"></div></div></section>
+<section class="band"><div class="in sky"><h2>Kde můžeš ubrat</h2><p id="tip"></p></div></section>
 <section class="band"><div class="in"><h2>Posledních 7 dní</h2><div id="days"></div></div></section>
 <section class="band"><div class="in"><h2>V kolik hodin</h2><div id="hrs"></div></div></section>
 <section class="band"><div class="in"><h2>K čemu</h2><div id="reasons"></div></div></section>
@@ -93,47 +118,74 @@ input,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-ra
 </main>
 
 <main id="v-zaloha" hidden>
-<section class="band air"><div class="in"><h2>Záloha</h2><p>Záznamy zůstávají jen v tomhle prohlížeči. Když smažeš jeho data nebo změníš telefon, zmizí. Zálohu si občas zkopíruj třeba do poznámek.</p>
+<section class="band"><div class="in sky"><h2>Záloha</h2><p>Záznamy zůstávají jen v tomhle prohlížeči. Když smažeš jeho data nebo změníš telefon, zmizí. Zálohu si občas zkopíruj třeba do poznámek.</p>
 <button id="copy" style="margin-top:14px">Zkopírovat zálohu</button></div></section>
 <section class="band"><div class="in"><label for="backup"><h3>Text zálohy</h3></label>
-<textarea id="backup" rows="6" placeholder="Sem vlož zálohu, kterou chceš obnovit"></textarea>
+<textarea id="backup" rows="6" placeholder="Sem vlož zálohu, kterou chceš obnovit" style="margin-top:8px"></textarea>
 <button id="restore" style="margin-top:12px">Obnovit ze zálohy</button><p class="soft" style="margin-top:8px">Obnovení nic nesmaže, jen přidá záznamy, které tu chybí.</p></div></section>
-<section class="band"><div class="in"><h2>Když chceš poradit</h2><p>Národní linka pro odvykání: <a href="tel:800350000" style="color:inherit"><b>800 350 000</b></a>, zdarma, ve všední dny od 10 do 18 hodin. S náhradou nikotinu ti poradí v lékárně.</p></div></section>
+<section class="band"><div class="in"><h2>Když chceš poradit</h2><p>Národní linka pro odvykání: <a href="tel:800350000" style="color:var(--hot)"><b>800 350 000</b></a>, zdarma, ve všední dny od 10 do 18 hodin. S náhradou nikotinu ti poradí v lékárně.</p></div></section>
 </main>
 
 <style>
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding:8px max(4vw,8px) calc(8px + env(safe-area-inset-bottom,0px));gap:6px;z-index:2}
-nav button{flex:1;border:0;padding:8px 4px}nav [aria-current]{background:var(--ink);color:var(--bg)}
-#toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}
-dialog{border:0;padding:24px 20px;border-radius:18px;background:var(--bg);color:var(--ink);width:min(92vw,440px)}dialog::backdrop{background:#000a}
-#breath{width:100vw;height:100%;max-width:none;max-height:none;border-radius:0;background:var(--air);color:var(--airink);text-align:center}
-#breath .in{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:440px}
-#ring{width:min(64vw,260px);aspect-ratio:1;margin:16px auto;display:grid;place-items:center;position:relative}
-#ball{position:absolute;inset:0;border-radius:50%;background:var(--airink);transform:scale(.45)}
-#cue{position:relative;color:var(--air);font-size:22px;font-weight:700}
-#breath .big{background:var(--airink);color:var(--air);border-color:var(--airink);font-size:20px;min-height:60px}
+nav{position:fixed;inset:auto 0 0;background:#120d0c;z-index:2;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+nav button{height:56px;padding:0;border-radius:14px;background:none;color:var(--soft);font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}nav [aria-current]{background:#43261b;color:var(--hot)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--ink);color:var(--coal);border-radius:16px;padding:8px 8px 8px 16px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}#toast button{background:none;text-decoration:underline}
+dialog{border:0;padding:24px 20px;border-radius:24px;background:#2a1f1b;color:var(--ink);width:min(92vw,440px)}dialog::backdrop{background:#0b0706b3}
+#tag{width:100%;max-width:520px;max-height:94dvh;margin:auto auto 0;border-radius:28px 28px 0 0;padding:20px 20px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+#tag header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}#tag h2{margin:0}
+#tagUndo{background:none;color:var(--hot);text-decoration:underline;padding:0 4px;flex:none}
+#why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#want{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--coal)}
+#why .chip{height:74px;padding:0;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}#why .ic{width:26px;height:26px}
+@media(max-width:350px){#why .chip{font-size:13px}}
+#tagDone{width:100%;min-height:64px;margin-top:24px;border-radius:20px;font-size:22px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 30px #ff6a1c66}#tagDone .ic{width:26px;height:26px;stroke-width:3}
+#breath{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;background:linear-gradient(#5d9fc2 0%,#94c8df 55%,#f3c9a0 100%);color:var(--sea);overflow:hidden auto}
+#light{position:fixed;inset:0;background:linear-gradient(#8fd6f6 0%,#d5f1fb 55%,#fff0c4 100%);opacity:.35}
+#breath>svg{position:fixed;left:0;bottom:0;width:100%;height:280px}
+#breath .in{position:relative;min-height:100%;max-width:440px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:30px 24px calc(26px + env(safe-area-inset-bottom,0px));text-align:center}
+#breath h2{font-size:30px;margin-bottom:8px}
+#ring{position:relative;flex:none;width:min(58vw,30dvh,240px);aspect-ratio:1;margin:auto;display:grid;place-items:center}
+#halo,#ball{position:absolute;inset:0;border-radius:50%;background:#ffc941}#halo{background:#fff3c4;opacity:.55}
+#cue{position:relative;font-size:26px;font-weight:700}
+#breath .bt{display:grid;gap:10px}#breath button{background:#d9edf5;color:var(--sea);border-radius:20px;font-size:18px}#breath .big{background:var(--sea);color:#fff;min-height:62px}
+#breath :focus-visible{outline-color:var(--sea)}#breath textarea{background:#fff;color:var(--sea);margin-top:4px}
 </style>
-<nav aria-label="Hlavní"><button data-v="dnes">Dnes</button><button data-v="prehled">Přehled</button><button data-v="zaloha">Záloha</button></nav>
+<nav aria-label="Hlavní"><div><button data-v="dnes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-6 2-10Z"/></svg>Dnes</button><button data-v="prehled"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Přehled</button><button data-v="zaloha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Záloha</button></div></nav>
 <div id="toast" role="status" hidden><span id="toastText"></span><button id="undo">Vrátit</button></div>
 
+<dialog id="tag" aria-labelledby="tagTitle"><header><h2 id="tagTitle" tabindex="-1" autofocus style="outline:0">K čemu byla?</h2><button id="tagUndo">Vrátit</button></header>
+<div id="why"></div>
+<label for="own" style="display:block;margin:14px 0 6px">Vlastní důvod nebo poznámka</label><input id="own" maxlength="100" autocomplete="off" enterkeyhint="done" placeholder="Třeba: hádka, hospoda, čekání">
+<h3 style="margin:16px 0 8px">Chuť, nebo jen zvyk?</h3>
+<div id="want"></div>
+<button class="solid" id="tagDone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg>Hotovo</button>
+<p class="soft" style="margin-top:10px;text-align:center;font-size:15px">Důvod klidně přeskoč, čas už je uložený.</p></dialog>
+
 <dialog id="edit" aria-labelledby="editTitle"><h2 id="editTitle">Upravit záznam</h2>
-<label for="when">Kdy to bylo</label><input type="datetime-local" id="when"><p id="editErr" role="alert"></p>
+<label for="when">Kdy to bylo</label><input type="datetime-local" id="when" style="margin-top:6px"><p id="editErr" role="alert" style="color:var(--hot)"></p>
 <div class="row" style="margin-top:16px"><button class="solid" id="save">Uložit</button><button id="editTag">K čemu byla</button><button id="del">Smazat</button><button id="cancel">Zavřít</button></div></dialog>
 
-<dialog id="breath" aria-label="Mám chuť"><div class="in">
-<div id="b-start"><h2>Běž k oknu nebo ven</h2><p>Pak dýchej s kruhem. Nádech nosem, delší výdech pusou. V klidu, ne o závod.</p>
-<div style="display:grid;gap:10px;margin-top:20px"><button class="big" id="go1">Dýchat minutu</button><button id="go3">Jsem ve stresu, chci tři minuty</button><button class="bclose">Zpátky</button></div></div>
-<div id="b-run" hidden><div id="ring"><div id="ball"></div><div id="cue"></div></div><p id="left"></p><p>Kdyby se ti motala hlava, přestaň a dýchej normálně.</p><button id="stop" style="margin-top:14px">Už stačí</button></div>
-<div id="b-end" hidden><h2>Povolilo to?</h2>
-<div id="stressBox" hidden style="text-align:left;margin-bottom:16px"><label for="note">Co tě teď žere? (nemusíš psát nic)</label><textarea id="note" rows="2" maxlength="300"></textarea></div>
-<div style="display:grid;gap:10px"><button class="big" id="win">Nedal jsem si cigáro</button><button id="again">Ještě ne, další kolo</button><button id="lit">Zapálil jsem si</button><button class="bclose">Zavřít bez zápisu</button></div></div>
+<dialog id="breath" aria-label="Mám chuť"><div id="light"></div>
+<svg viewBox="0 0 390 280" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90c30-34 78-30 96 2 22-40 84-40 104-2 26-26 66-20 80 8 30-30 84-24 110 2v180H0Z" fill="#fff" opacity=".7"/><path d="M0 140c40-32 84-22 104 4 30-34 92-30 112 4 30-28 76-24 92 2 24-18 58-18 82-4v134H0Z" fill="#fff"/></svg>
+<div class="in">
+<div><div data-s="start"><h2>Běž k oknu nebo ven</h2><p>Pak dýchej se sluncem. Nádech nosem, delší výdech pusou. V klidu, ne o závod.</p></div>
+<div data-s="run" hidden><h2 id="left"></h2><p>Kdyby se ti motala hlava, přestaň a dýchej normálně.</p></div>
+<div data-s="end" hidden><h2>Povolilo to?</h2><p>Každá vynechaná se počítá.</p></div></div>
+<div id="ring" aria-hidden="true"><div id="halo"></div><div id="ball"></div><div id="cue"></div></div>
+<div><div class="bt" data-s="start"><button class="big" id="go1">Dýchat minutu</button><button id="go3">Mám stres, chci tři minuty</button><button class="bclose">Zpátky</button></div>
+<div class="bt" data-s="run" hidden><button id="stop">Už stačí</button></div>
+<div class="bt" data-s="end" hidden><div id="stressBox" hidden style="text-align:left"><label for="note">Co tě teď žere? (nemusíš psát nic)</label><textarea id="note" rows="2" maxlength="300"></textarea></div>
+<button class="big" id="win">Jo, bez cigára</button><button id="again">Ještě ne, další kolo</button><button id="lit">Zapáleno</button><button class="bclose">Zavřít bez zápisu</button></div></div>
 </div></dialog>
 
 <script>
 {
 const $=i=>document.getElementById(i),KEY='posledni-tah-v1',DAY=864e5;
 const WHY={stres:'Stres',kafe:'Kafe',jidlo:'Po jídle',auto:'Auto',prace:'Práce',nuda:'Nuda',spolecnost:'Společnost'};
-const WANT={chtel:'Fakt chtěl',zvyk:'Ze zvyku'};
+const WANT={chtel:'Fakt chuť',zvyk:'Ze zvyku'};
+const ICON={stres:'M13 3L5 14h6l-1 7 9-12h-6l1-6Z',kafe:'M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4ZM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3',jidlo:'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7h-3V8c0-3 1-5 3-5Z',auto:'M4 17v-4l2-6h12l2 6v4ZM4 13h16M6 17v2M18 17v2M7.5 15h1M15.5 15h1',prace:'M3 8h18v11H3ZM9 8V5h6v3M3 13h18',nuda:'M12 3a9 9 0 1 0 .1 0ZM12 7v5l3 2',spolecnost:'M9 5a3 3 0 1 0 .1 0ZM3 20c0-4 2-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M17 14c3 0 4 2 4 6'};
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const p2=n=>String(n).padStart(2,'0'),dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
 const hm=t=>{const d=new Date(t);return d.getHours()+':'+p2(d.getMinutes())};
@@ -151,7 +203,7 @@ function clean(o){
 const own=c=>(c.own||'').trim().replace(/\s+/g,' ');
 // Vybraný důvod má přednost, jinak platí vlastní text (bez ohledu na velikost písmen).
 const groups=L=>{const m=new Map();for(const c of L){const o=own(c),n=WHY[c.why]||o;if(!n)continue;const k=n.toLocaleLowerCase('cs');if(!m.has(k))m.set(k,{n,L:[]});m.get(k).L.push(c)}return[...m.values()]};
-let S=clean(),cur=null,editing=null,undoFn=null,toastT,view='dnes';
+let S=clean(),cur=null,editing=null,undoFn=null,toastT,view='dnes',selH=null,fresh=false;
 function load(){try{S=clean(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=clean()}}
 function store(){S.cigs.sort((a,b)=>a.t-b.t);try{localStorage.setItem(KEY,JSON.stringify(S));$('warn').hidden=true}catch(e){$('warn').hidden=false}draw()}
 function toast(m,u){$('toastText').textContent=m;undoFn=u||null;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,7000)}
@@ -161,12 +213,26 @@ function drawToday(){
   const k=dk(Date.now()),L=S.cigs.filter(c=>dk(c.t)===k),n=L.length,last=S.cigs[S.cigs.length-1];
   $('count').textContent=n;$('countText').textContent=pl(n,'cigareta dnes','cigarety dnes','cigaret dnes');
   $('since').textContent=last?'Poslední před '+dur(Math.max(0,Date.now()-last.t)/6e4):'Až si zapálíš, ťukni.';
-  $('strip').innerHTML=L.map(c=>{const d=new Date(c.t);return`<i style="left:${(d.getHours()*60+d.getMinutes())/14.4}%"></i>`}).join('');
-  $('log').innerHTML=L.length?L.slice().reverse().map(c=>`<li><button data-id="${esc(c.id)}"><b>${hm(c.t)}</b><span>${esc([WHY[c.why],own(c),WANT[c.want]].filter(Boolean).join(', '))||'bez popisu'}</span>Upravit</button></li>`).join(''):'<li style="padding:10px 0">Zatím nic.</li>';
+  // Každá hodina má jednu cigaretu. Čím víc jich bylo, tím je delší.
+  const H={};for(const c of L)(H[new Date(c.t).getHours()]??=[]).push(c);
+  const used=Object.keys(H).map(Number);if(!H[selH])selH=used.length?used[used.length-1]:null;
+  const from=!used.length||used[0]>=6?6:used[0]>=3?3:0,span=24-from,mx=Math.max(1,...used.map(h=>H[h].length)),stepPx=Math.min(7,50/mx);
+  $('strip').style.gridTemplateColumns=`repeat(${span},minmax(0,1fr))`;
+  const had=document.activeElement?.dataset?.h;
+  $('strip').innerHTML=used.map(h=>{const k=H[h].length;return`<button data-h="${h}" style="grid-column:${h-from+1}" aria-pressed="${h===selH}" aria-label="${h} až ${h+1} hodin: ${k} ${pl(k,'cigareta','cigarety','cigaret')}">${k>1?k:''}<i style="height:${Math.round(24+k*stepPx)}px"></i></button>`}).join('');
+  if(had)$('strip').querySelector(`[data-h="${had}"]`)?.focus({preventScroll:true});
+  const M=[];for(let h=from;h<=24;h+=from===3&&h===3?3:6)M.push(h);
+  $('labs').innerHTML=M.map(h=>`<span style="left:${(h-from)/span*100}%">${h}</span>`).join('');
+  $('hour').hidden=!used.length;
+  if(used.length){const X=H[selH],k=X.length,g=groups(X).sort((a,b)=>b.L.length-a.L.length)[0];
+    const html=`<b>${selH}–${selH+1} h: ${k} ${pl(k,'cigareta','cigarety','cigaret')}</b><span class="t">${X.map(c=>`<span>${hm(c.t)}</span>`).join('')}</span><span class="w">${g?k>1?`Nejčastěji: ${esc(g.n)} (${g.L.length}×)`:esc(g.n):'bez popisu'}</span>`;
+    if($('hourText').innerHTML!==html)$('hourText').innerHTML=html;
+    $('prevH').style.visibility=$('nextH').style.visibility=used.length>1?'':'hidden'}
+  $('log').innerHTML=L.length?L.slice().reverse().map(c=>`<li><button data-id="${esc(c.id)}"><b>${hm(c.t)}</b><span>${esc([WHY[c.why],own(c),WANT[c.want]].filter(Boolean).join(', '))||'bez popisu'}</span></button></li>`).join(''):'<li style="padding:10px 0">Zatím nic.</li>';
   const w=S.wins.filter(x=>dk(x.t)===k).length;
-  $('wins').textContent=w?`Dneska jsi odolal ${w}krát, celkem ${S.wins.length}krát.`:S.wins.length?`Celkem jsi odolal ${S.wins.length}krát.`:'Než si zapálíš, zkus se nejdřív prodýchat.';
+  $('wins').hidden=!S.wins.length;$('wins').textContent=w?`Ustáno bez cigára: dneska ${w}×, celkem ${S.wins.length}×.`:`Ustáno bez cigára: celkem ${S.wins.length}×.`;
   if(document.activeElement!==$('wake'))$('wake').value=S.wake[k]||'';
-  const c=S.cigs.find(x=>x.id===cur);$('tag').hidden=!c;
+  const c=S.cigs.find(x=>x.id===cur);if(!c&&$('tag').open)$('tag').close();
   if(c&&document.activeElement!==$('own'))$('own').value=c.own||'';
   if(c){$('tagTitle').textContent=`K čemu byla ta v ${hm(c.t)}?`;for(const[id,M,f]of[['why',WHY,'why'],['want',WANT,'want']])for(const b of $(id).children)b.setAttribute('aria-pressed',c[f]===b.dataset.k)}
 }
@@ -176,22 +242,22 @@ function drawStats(){
   const avg=past.length?past.reduce((a,b)=>a+b)/past.length:null;
   $('figs').innerHTML=[['dnes',by[today]?.length||0],['včera',by[yk]?.length??'–'],['průměr za týden',avg===null?'–':num(avg)]].map(f=>`<div><b>${f[1]}</b>${f[0]}</div>`).join('');
   const D=[6,5,4,3,2,1,0].map(n=>{const d=back(n);return[d.toLocaleDateString('cs-CZ',{weekday:'short'}),by[dk(d)]?.length||0]}),mx=Math.max(1,...D.map(d=>d[1]));
-  $('days').innerHTML=`<div class="cols d">${D.map(d=>`<div style="height:${d[1]/mx*85}%"><span>${d[1]||''}</span></div>`).join('')}</div><div class="labs">${D.map(d=>`<span>${d[0]}</span>`).join('')}</div><p class="soft" style="margin-top:8px">Průměr počítá jen celé dny, kdy sis něco zapsal. Dnešek v něm není.</p>`;
+  $('days').innerHTML=`<div class="cols d">${D.map(d=>`<div${d[1]?'':' class="z"'} style="height:${d[1]/mx*85}%"><span>${d[1]||''}</span></div>`).join('')}</div><div class="labs">${D.map(d=>`<span>${d[0]}</span>`).join('')}</div><p class="soft" style="margin-top:8px">Průměr počítá jen celé dny, ve kterých je něco zapsané. Dnešek v něm není.</p>`;
   const H=Array(24).fill(0);for(const c of S.cigs)H[new Date(c.t).getHours()]++;
   const hm2=Math.max(...H),top=H.indexOf(hm2);
-  $('hrs').innerHTML=hm2?`<p style="margin-bottom:14px">Nejvíc mezi ${top}. a ${top+1}. hodinou.</p><div class="cols" aria-hidden="true">${H.map(h=>`<div style="height:${h/hm2*100}%"></div>`).join('')}</div><div class="hours" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`:'<p>Zatím není co ukázat.</p>';
+  $('hrs').innerHTML=hm2?`<p style="margin-bottom:14px">Nejvíc mezi ${top}. a ${top+1}. hodinou.</p><div class="cols" aria-hidden="true">${H.map(h=>`<div${h?'':' class="z"'} style="height:${h/hm2*100}%"></div>`).join('')}</div><div class="hours" aria-hidden="true">${[0,6,12,18,24].map(h=>`<span style="left:${h/.24}%">${h}</span>`).join('')}</div>`:'<p>Zatím není co ukázat.</p>';
   const G=groups(S.cigs),R=G.map(g=>[g.n,g.L.length]).sort((a,b)=>b[1]-a[1]);
   $('reasons').innerHTML=R.length?R.map(r=>`<div class="hb"><span>${esc(r[0])}</span><div><i style="width:${r[1]/R[0][1]*100}%"></i></div><b>${r[1]}</b></div>`).join(''):'<p>Zatím není co ukázat. U cigarety stačí ťuknout, k čemu byla.</p>';
   const nd=Object.keys(by).filter(k=>k!==today).length;
   if(nd<7)$('tip').textContent=`Ještě ${7-nd} ${pl(7-nd,'celý den','celé dny','celých dní')} zapisování. Zatím kuř normálně a jen ťukej, ať jsou čísla pravdivá.`;
   else{
     const Z=G.map(g=>{const a=g.L.filter(c=>c.want);return[g.n,a.filter(c=>c.want==='zvyk').length,a.length]}).filter(z=>z[1]).sort((a,b)=>b[1]-a[1]);
-    $('tip').textContent=Z.length?`Nejvíc cigaret ze zvyku: ${Z[0][0].toLocaleLowerCase('cs')} (${Z[0][1]} z ${Z[0][2]} označených). Tady začni ubírat.`:'Zatím nevím, které jsou ze zvyku. U cigarety ťukni na „Fakt chtěl“, nebo „Ze zvyku“.';
+    $('tip').textContent=Z.length?`Nejvíc cigaret ze zvyku: ${Z[0][0].toLocaleLowerCase('cs')} (${Z[0][1]} z ${Z[0][2]} označených). Tady začni ubírat.`:'Zatím nevím, které jsou ze zvyku. U cigarety ťukni na „Fakt chuť“, nebo „Ze zvyku“.';
   }
   const W=[];for(const[k,v]of Object.entries(S.wake))if(by[k]){const[y,m,d]=k.split('-'),[h,i]=v.split(':'),w=new Date(y,m-1,d,h,i).getTime(),f=by[k].find(c=>c.t>=w);if(f)W.push((f.t-w)/6e4)}
-  $('morning').textContent=W.length?`První cigareta přijde v průměru ${dur(W.reduce((a,b)=>a+b)/W.length)} po probuzení.`:'Zapiš na stránce Dnes, kdy jsi vstal, a uvidíš, jak rychle přijde první.';
+  $('morning').textContent=W.length?`První cigareta přijde v průměru ${dur(W.reduce((a,b)=>a+b)/W.length)} po probuzení.`:'Zapiš na stránce Dnes, kdy byl budíček, a uvidíš, jak rychle přijde první.';
   let db=0;for(let i=1;i<S.cigs.length;i++)if(S.cigs[i].t-S.cigs[i-1].t<=9e5)db++;
-  $('double').textContent=S.cigs.length?`Do čtvrt hodiny po předchozí sis zapálil ${db}krát.`:'';
+  $('double').textContent=S.cigs.length?`Zapáleno do čtvrt hodiny po předchozí: ${db}×.`:'';
   const N=S.wins.filter(w=>w.note).slice(-10).reverse();$('notesBox').hidden=!N.length;
   $('notes').innerHTML=N.map(w=>`<li style="padding:10px 0"><b>${new Date(w.t).toLocaleDateString('cs-CZ')}</b> ${esc(w.note)}</li>`).join('');
 }
@@ -199,15 +265,21 @@ function draw(){drawToday();drawStats()}
 function show(v){view=v;for(const x of['dnes','prehled','zaloha'])$('v-'+x).hidden=x!==v;for(const b of document.querySelectorAll('nav button'))b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');scrollTo(0,0)}
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.dataset.v);
 
-function smoke(t=Date.now()){load();const c={id:uid(),t,why:'',want:'',own:''};S.cigs.push(c);cur=c.id;store();toast('Zapsáno v '+hm(t)+'.',()=>{S.cigs=S.cigs.filter(x=>x.id!==c.id);cur=null;store()});return c}
-$('smoke').onclick=()=>{smoke();$('tag').scrollIntoView({block:'nearest'})};
+function openTag(isNew){fresh=isNew;$('tagUndo').hidden=!isNew;draw();if(!$('tag').open&&S.cigs.some(c=>c.id===cur)){$('tag').showModal();$('tag').scrollTop=0}}
+function smoke(t=Date.now(),wait=0){load();const c={id:uid(),t,why:'',want:'',own:''};S.cigs.push(c);if(dk(t)===dk(Date.now()))selH=new Date(t).getHours();store();$('toast').hidden=true;setTimeout(()=>{cur=c.id;openTag(true)},wait);return c}
+$('smoke').onclick=()=>{const b=$('smoke');if(b.classList.contains('puff'))return;const w=calm()?0:750;smoke(Date.now(),w);b.classList.add('puff');setTimeout(()=>b.classList.remove('puff'),w?2400:300)};
+$('strip').onclick=e=>{const b=e.target.closest('[data-h]');if(b){selH=+b.dataset.h;drawToday()}};
+const moveH=d=>{const u=[...$('strip').children].map(b=>+b.dataset.h);if(u.length){selH=u[(u.indexOf(selH)+d+u.length)%u.length];drawToday()}};
+$('prevH').onclick=()=>moveH(-1);$('nextH').onclick=()=>moveH(1);
 for(const[id,M]of[['why',WHY],['want',WANT]]){
-  $(id).innerHTML=Object.entries(M).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="false">${v}</button>`).join('');
-  $(id).onclick=e=>{const k=e.target.dataset.k,c=S.cigs.find(x=>x.id===cur);if(k&&c){c[id]=c[id]===k?'':k;store()}};
+  $(id).innerHTML=Object.entries(M).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="false">${id==='why'?`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`:''}${v}</button>`).join('');
+  $(id).onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k,c=S.cigs.find(x=>x.id===cur);if(k&&c){c[id]=c[id]===k?'':k;store()}};
 }
 $('own').oninput=e=>{const c=S.cigs.find(x=>x.id===cur);if(c){c.own=e.target.value;store()}};
 $('own').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
-$('tagDone').onclick=()=>{cur=null;draw()};
+$('tagDone').onclick=()=>$('tag').close();
+$('tag').onclose=()=>{cur=null;draw()};
+$('tagUndo').onclick=()=>{if(fresh)S.cigs=S.cigs.filter(x=>x.id!==cur);cur=null;store();toast('Záznam je pryč.')};
 $('wake').onchange=e=>{const k=dk(Date.now());if(e.target.value)S.wake[k]=e.target.value;else delete S.wake[k];store()};
 
 const loc=t=>dk(t)+'T'+p2(new Date(t).getHours())+':'+p2(new Date(t).getMinutes());
@@ -215,29 +287,30 @@ function openEdit(c){editing=c;$('editTitle').textContent=c?'Upravit záznam':'D
 $('add').onclick=()=>openEdit(null);
 $('log').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openEdit(S.cigs.find(c=>c.id===b.dataset.id))};
 $('save').onclick=()=>{const v=$('when').value,t=new Date(v).getTime();if(!okT(t)){$('editErr').textContent='Zadej čas, který už byl.';return}if(editing){editing=S.cigs.find(x=>x.id===editing.id)||editing;if(v!==loc(editing.t))editing.t=t;store()}else smoke(t);$('edit').close()};
-$('editTag').onclick=()=>{cur=editing.id;$('edit').close();draw();$('tag').scrollIntoView({block:'center'})};
+$('editTag').onclick=()=>{cur=editing.id;$('edit').close();openTag(false)};
 $('del').onclick=()=>{const c=editing;S.cigs=S.cigs.filter(x=>x.id!==c.id);if(cur===c.id)cur=null;$('edit').close();store();toast('Smazáno.',()=>{S.cigs.push(c);store()})};
 $('cancel').onclick=()=>$('edit').close();
 
 let timer,stress=false;
-const step=s=>{for(const x of['start','run','end'])$('b-'+x).hidden=x!==s};
-function finish(){clearInterval(timer);$('stressBox').hidden=!stress;step('end')}
+const step=s=>{for(const x of document.querySelectorAll('[data-s]'))x.hidden=x.dataset.s!==s;$('breath').scrollTop=0};
+const sky=f=>{$('light').style.opacity=f;$('ball').style.transform=`scale(${.5+.5*f})`;$('halo').style.transform=`scale(${.62+.6*f})`};
+function finish(){clearInterval(timer);$('stressBox').hidden=!stress;$('cue').textContent='';sky(stress?.5:1);step('end')}
 function run(sec){
-  clearInterval(timer);step('run');const t0=Date.now(),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  clearInterval(timer);step('run');const t0=Date.now(),still=calm();
   const tick=()=>{const e=(Date.now()-t0)/1000;if(e>=sec)return finish();const c=e%10,inn=c<4,f=inn?c/4:1-(c-4)/6;
-    $('cue').textContent=inn?'Nádech':'Výdech';$('ball').style.transform=`scale(${calm?.8:.45+.55*(.5-Math.cos(Math.PI*f)/2)})`;
+    $('cue').textContent=inn?'Nádech':'Výdech';sky(still?.6:.5-Math.cos(Math.PI*f)/2);
     const l=Math.ceil(sec-e);$('left').textContent='Zbývá '+Math.floor(l/60)+':'+p2(l%60)};
   tick();timer=setInterval(tick,33);
 }
-$('crave').onclick=()=>{stress=false;$('note').value='';step('start');$('breath').showModal()};
+$('crave').onclick=()=>{stress=false;$('note').value='';$('cue').textContent='';sky(.35);step('start');$('breath').showModal()};
 $('go1').onclick=()=>{stress=false;run(60)};$('go3').onclick=()=>{stress=true;run(180)};
 $('stop').onclick=finish;$('again').onclick=()=>run(stress?180:60);
 $('win').onclick=()=>{load();const w={id:uid(),t:Date.now(),stress,note:stress?$('note').value.trim():''};S.wins.push(w);$('breath').close();store();toast('Výhra je tvoje.',()=>{S.wins=S.wins.filter(x=>x.id!==w.id);store()})};
-$('lit').onclick=()=>{$('breath').close();const c=smoke();if(stress){c.why='stres';store()}show('dnes')};
+$('lit').onclick=()=>{$('breath').close();show('dnes');const c=smoke();if(stress){c.why='stres';store()}};
 for(const b of document.querySelectorAll('.bclose'))b.onclick=()=>$('breath').close();
 $('breath').onclose=()=>clearInterval(timer);
 
-$('copy').onclick=async()=>{const s=JSON.stringify(S);$('backup').value=s;try{await navigator.clipboard.writeText(s);toast('Záloha je zkopírovaná.')}catch(e){$('backup').select();toast('Označil jsem text zálohy, zkopíruj ho ručně.')}};
+$('copy').onclick=async()=>{const s=JSON.stringify(S);$('backup').value=s;try{await navigator.clipboard.writeText(s);toast('Záloha je zkopírovaná.')}catch(e){$('backup').select();toast('Text zálohy je označený, zkopíruj ho ručně.')}};
 $('restore').onclick=()=>{let o;try{o=JSON.parse($('backup').value);if(!o||!Array.isArray(o.cigs))throw 0}catch(e){toast('Tohle není záloha z Posledního tahu.');return}
   o=clean(o);let n=0;for(const f of['cigs','wins']){const ids=new Set(S[f].map(x=>x.id));for(const x of o[f])if(!ids.has(x.id)){S[f].push(x);ids.add(x.id);n++}}
   S.wins.sort((a,b)=>a.t-b.t);S.wake={...o.wake,...S.wake};store();toast(n?`Přidáno záznamů: ${n}.`:'Nic nového v záloze není.')};
@@ -251,7 +324,7 @@ navigator.storage?.persist?.().catch(()=>{});
 addEventListener('storage',e=>{if(e.key===KEY){load();draw()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();draw()}});
 setInterval(()=>{if(!document.hidden)drawToday()},3e4);
-const start=d=>{load();cur=d?.cur||null;draw();show(['dnes','prehled','zaloha'].includes(d?.view)?d.view:'dnes');if(d?.backup)$('backup').value=d.backup;if(d?.open){stress=!!d.stress;$('note').value=d.note||'';$('breath').showModal();finish()}};
+const start=d=>{load();cur=d?.cur||null;if(cur)openTag(false);else draw();show(['dnes','prehled','zaloha'].includes(d?.view)?d.view:'dnes');if(d?.backup)$('backup').value=d.backup;if(d?.open){stress=!!d.stress;$('note').value=d.note||'';$('breath').showModal();finish()}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({view,cur,backup:$('backup').value,open:$('breath').open,stress,note:$('note').value}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
